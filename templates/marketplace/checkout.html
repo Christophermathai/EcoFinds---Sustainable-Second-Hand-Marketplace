@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="container checkout">
+  <h2>Confirm Your Purchase</h2>
+
+  <div class="checkout-summary">
+    <h3>Order Summary</h3>
+    <ul class="summary-list">
+      {% for item in cart %}
+        <li><span>{{ item.quantity }}× {{ item.listing.title }}</span><span>${{ item.total_price }}</span></li>
+      {% endfor %}
+    </ul>
+    <h4 class="total-row"><span>Total</span><span>${{ cart.get_total_price }}</span></h4>
+  </div>
+
+  <form method="post" class="checkout-form">
+    {% csrf_token %}
+    <p class="trust-note">This is a mock checkout — no payment will be processed.</p>
+    <button type="submit" class="btn btn-accent">Confirm Purchase</button>
+  </form>
+</div>
+{% endblock %}

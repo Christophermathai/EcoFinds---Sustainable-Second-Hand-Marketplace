@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2>Edit Your Profile</h2>
+
+  <form method="post" class="profile-form">
+    {% csrf_token %}
+
+    {% for field in form %}
+      <div class="form-group{% if field.errors %} has-error{% endif %}">
+        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+          <small class="form-help">{{ field.help_text }}</small>
+        {% endif %}
+        {% if field.errors %}
+          <div class="form-error">{% for error in field.errors %}<span>{{ error }}</span>{% endfor %}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-accent">Save Changes</button>
+      <a href="{% url 'accounts:dashboard' %}" class="btn">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

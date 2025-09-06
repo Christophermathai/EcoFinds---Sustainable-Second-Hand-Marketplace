@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+<div class="container cart-page">
+  <h2>Your Shopping Cart</h2>
+
+  {% if cart %}
+    <div class="cart-card">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Quantity</th>
+            <th class="num">Unit Price</th>
+            <th class="num">Total Price</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart %}
+            <tr>
+              <td class="product-title">
+                <a href="{% url 'marketplace:listing-detail' item.listing.slug %}">{{ item.listing.title }}</a>
+              </td>
+              <td class="num">{{ item.quantity }}</td>
+              <td class="num">${{ item.price }}</td>
+              <td class="num">${{ item.total_price }}</td>
+              <td class="actions-cell">
+                <a href="{% url 'marketplace:remove-from-cart' item.listing.id %}" class="link-remove">Remove</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="cart-summary">
+        <h3>Total</h3>
+        <div class="total-chip">${{ cart.get_total_price }}</div>
+      </div>
+
+      <div class="cart-actions">
+        <a href="{% url 'marketplace:checkout' %}" class="btn btn-accent">Proceed to Checkout</a>
+        <a href="{% url 'marketplace:listing-list' %}" class="btn">Continue Shopping</a>
+      </div>
+    </div>
+  {% else %}
+    <p class="empty-state">Your cart is empty.</p>
+    <a href="{% url 'marketplace:listing-list' %}" class="btn btn-accent">Browse Listings</a>
+  {% endif %}
+</div>
+{% endblock %}

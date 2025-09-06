@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+<div class="form-container confirm-delete">
+  <div class="danger-head">
+    <strong>Irreversible action</strong>
+  </div>
+
+  <h2>Are you sure you want to delete "{{ listing.title }}"?</h2>
+
+  <form method="post" class="confirm-form">
+    {% csrf_token %}
+    <p class="danger-note">This action cannot be undone.</p>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+      <a href="{% url 'marketplace:listing-detail' listing.slug %}" class="btn">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

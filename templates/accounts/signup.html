@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="form-container auth-signup">
+  <h2>Create an Account</h2>
+
+  {% if form.non_field_errors %}
+    <div class="form-error global-error">
+      {% for error in form.non_field_errors %}<span>{{ error }}</span>{% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" class="signup-form">
+    {% csrf_token %}
+
+    {% for field in form %}
+      <div class="form-group{% if field.errors %} has-error{% endif %}">
+        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+          <small class="form-help">{{ field.help_text|safe }}</small>
+        {% endif %}
+        {% if field.errors %}
+          <div class="form-error">{% for e in field.errors %}<span>{{ e }}</span>{% endfor %}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-accent">Sign Up</button>
+    <p class="auth-foot">Already have an account? <a href="{% url 'login' %}">Login</a>.</p>
+  </form>
+</div>
+{% endblock %}

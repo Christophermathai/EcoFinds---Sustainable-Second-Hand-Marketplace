@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{{ listing.title }}{% endblock %}
+
+{% block content %}
+<div class="container product-detail-container">
+    <div class="product-image">
+        {% if listing.image %}
+    <img src="{{ listing.image.url }}" alt="{{ listing.title }}">
+{% else %}
+    <img src="https://placehold.co/600x400?text=No+Image" alt="No Image Available">
+{% endif %}
+    </div>
+    <div class="product-info">
+        <h1>{{ listing.title }}</h1>
+        <span class="price">${{ listing.price }}</span>
+        <div class="seller-info">
+            <p><strong>Seller:</strong> {{ listing.owner.username }}</p>
+            <p><strong>Location:</strong> {{ listing.location }}</p>
+        </div>
+        <p><strong>Condition:</strong> {{ listing.get_condition_display }}</p>
+        <p><strong>Category:</strong> <a href="{% url 'marketplace:listing-list' %}?category={{ listing.category.slug }}">{{ listing.category.name }}</a></p>
+        <div class="description">
+            {{ listing.description|linebreaks }}
+        </div>
+
+        <div class="actions">
+            {% if user.is_authenticated and user == listing.owner %}
+                <a href="{% url 'marketplace:listing-update' listing.slug %}" class="btn">Edit Listing</a>
+                <a href="{% url 'marketplace:listing-delete' listing.slug %}" class="btn btn-danger">Delete Listing</a>
+            {% elif user.is_authenticated %}
+                <form action="{% url 'marketplace:add-to-cart' listing.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Add to Cart</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}?next={{ request.path }}" class="btn">Login to Purchase</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Purchase Successful{% endblock %}
+
+{% block content %}
+<div class="container success-page">
+  <div class="success-card">
+    <div class="success-icon" aria-hidden="true">✔</div>
+    <h2>Thank You for Your Purchase!</h2>
+    <p class="order-id">Order #{{ order.id }} has been placed successfully.</p>
+    <p class="next-steps">A confirmation has been sent to your email. You can track and manage your orders from the dashboard.</p>
+
+    <div class="actions">
+      <a href="{% url 'accounts:dashboard' %}" class="btn btn-accent">View Your Orders</a>
+      <a href="{% url 'marketplace:listing-list' %}" class="btn">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

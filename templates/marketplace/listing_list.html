@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Browse Listings{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="filters">
+        <form method="get">
+            <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}">
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <select name="sort">
+                <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>Newest</option>
+                <option value="price_asc" {% if request.GET.sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_desc" {% if request.GET.sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+            </select>
+            <button type="submit" class="btn">Filter</button>
+        </form>
+    </div>
+
+    <div class="listing-grid">
+        {% for listing in listings %}
+            <div class="listing-card">
+                <a href="{% url 'marketplace:listing-detail' listing.slug %}">
+                    {% if listing.image %}
+    <img src="{{ listing.image.url }}" alt="{{ listing.title }}">
+{% else %}
+    <img src="https://placehold.co/300x200?text=No+Image" alt="No Image Available">
+{% endif %}
+                    <h4 style="color:white">{{ listing.title }}</h4>
+                    <p class="price">${{ listing.price }}</p>
+                    <span class="category-badge">{{ listing.category.name }}</span>
+                </a>
+            </div>
+        {% empty %}
+            <p>No listings found.</p>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
